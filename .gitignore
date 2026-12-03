@@ -1,0 +1,9 @@
+/build/
+/dist/
+/app/src/main/jniLibs/
+__pycache__/
+*.magpie-backup
+*.jks
+*.keystore
+*.p12
+*.pass

@@ -1,0 +1,15 @@
+{
+  "name": "dsh-magpie-mobile-sync",
+  "version": "1.1.0",
+  "description": "将 Magpie 的每个供应商和模型目录同步到 DSH Go 本机引擎。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": ["index.js", "cordis.patch.yml"],
+  "engines": { "node": ">=22.19" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

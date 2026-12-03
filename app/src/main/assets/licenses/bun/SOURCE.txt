@@ -1,0 +1,5 @@
+Bun 1.4.2
+Source: https://github.com/oven-sh/bun/tree/bun-v1.4.2
+Android ARM64 distribution: https://github.com/oven-sh/bun/releases/download/bun-v1.4.2/bun-linux-aarch64-android.zip
+The included binary is the unchanged bun executable from that distribution.
+See LICENSE.md for the licenses of Bun and its bundled libraries and instructions for rebuilding with a modified JavaScriptCore.
