@@ -22,6 +22,7 @@ public final class DshLinkActivity extends Activity {
     private LinearLayout page;
     private TextView status;
     private TextView command;
+    private boolean offline;
     private Button install;
     private Button copy;
     private Button start;
@@ -33,7 +34,10 @@ public final class DshLinkActivity extends Activity {
             boolean ready = gateway.state == GatewayService.State.RUNNING && url != null;
             String current = ready ? installCommand(url) : "";
             if (!current.contentEquals(command.getText())) command.setText(current);
-            command.setVisibility(ready ? View.VISIBLE : View.GONE);
+            command.setVisibility(offline && ready ? View.VISIBLE : View.GONE);
+            status.setVisibility(offline ? View.VISIBLE : View.GONE);
+            install.setVisibility(offline ? View.VISIBLE : View.GONE);
+            copy.setVisibility(offline ? View.VISIBLE : View.GONE);
             install.setEnabled(ready);
             copy.setEnabled(ready);
             start.setVisibility(gateway.state == GatewayService.State.STOPPED
@@ -63,10 +67,14 @@ public final class DshLinkActivity extends Activity {
         back.setPadding(0, dp(8), dp(14), dp(8));
         back.setOnClickListener(v -> finish());
         text("DSH Go 连接器", 29, 14).setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        text("首次连接或从 1.0 升级时，运行一次命令。连接器 1.1 会在 DSH Go 的模型菜单中按供应商显示模型。", 16, 10);
-        text("1. 在 DSH Go 中打开一个本机对话。回到这里，点下方「复制命令并打开『全部功能』」。", 16, 14);
-        text("2. 在「当前对话」中点「终端」。如果打开的是对话首页，点左上角展开对话列表，再点底部「全部功能」。", 16, 8);
-        text("3. 在终端粘贴命令并按回车。完成后到引擎页重启本机引擎一次，以后模型会自动同步。", 16, 8);
+        text("先启动 DSH Go 本机引擎。点下方按钮，在 DSH Go 确认安装到本机；如提示重启，点「重启引擎」。", 16, 12);
+        button("在 DSH Go 中安装连接器", v -> DshGo.installConnector(this));
+        text("已安装 1.1 连接器的用户可以直接在 DSH Go 对话中按供应商选择模型。", 15, 12);
+        button("离线安装方式", v -> {
+            offline = !offline;
+            handler.removeCallbacks(render);
+            render.run();
+        });
         status = text("", 16, 18);
         status.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         command = text("", 13, 8);

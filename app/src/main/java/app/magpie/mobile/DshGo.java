@@ -10,6 +10,14 @@ import android.widget.Toast;
 final class DshGo {
     private static final String PACKAGE = "io.github.ccch1mneyyy.dsh_app";
 
+    static void installConnector(Activity from) {
+        Intent install = new Intent(Intent.ACTION_VIEW, Uri.parse(from.getString(R.string.dsh_connector_link)))
+                .setPackage(PACKAGE);
+        if (!launch(from, install)) {
+            Toast.makeText(from, "请安装支持插件导入的 DSH Go，或使用离线安装方式。", Toast.LENGTH_LONG).show();
+        }
+    }
+
     static void open(Activity from, String page) {
         Intent launcher = from.getPackageManager().getLaunchIntentForPackage(PACKAGE);
         Intent deepLink = new Intent(Intent.ACTION_VIEW, Uri.parse("dshgo://open/" + (page == null ? "engine" : page)))
