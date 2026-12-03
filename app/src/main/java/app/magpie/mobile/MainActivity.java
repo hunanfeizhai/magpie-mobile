@@ -120,10 +120,10 @@ public final class MainActivity extends Activity {
         openDsh.setOnClickListener(v -> DshGo.open(this, null));
         append(models, openDsh, 8);
         Button linkDsh = new Button(this, null, android.R.attr.borderlessButtonStyle);
-        linkDsh.setText("安装或更新 DSH Go 连接器");
+        linkDsh.setText("连接 DSH Go");
         linkDsh.setAllCaps(false);
         linkDsh.setTextColor(INK);
-        linkDsh.setOnClickListener(v -> startActivity(new Intent(this, DshLinkActivity.class)));
+        linkDsh.setOnClickListener(v -> DshGo.installConnector(this));
         append(models, linkDsh, 2);
         Button details = new Button(this, null, android.R.attr.borderlessButtonStyle);
         details.setText("API 连接信息");
@@ -134,6 +134,7 @@ public final class MainActivity extends Activity {
                 .setMessage("OpenAI 兼容地址\n" + GatewayService.API_URL
                         + "\n\n默认 API Key 可填 magpie。开启密钥校验后，请使用管理台签发的密钥。")
                 .setPositiveButton("复制地址", (dialog, which) -> copyAddress())
+                .setNeutralButton("连接器离线安装", (dialog, which) -> startActivity(new Intent(this, DshLinkActivity.class)))
                 .setNegativeButton("关闭", null).show());
         append(content, details, 6);
         boolean opening = savedInstanceState == null || !openedInProcess;

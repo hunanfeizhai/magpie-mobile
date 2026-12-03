@@ -14,7 +14,13 @@ final class DshGo {
         Intent install = new Intent(Intent.ACTION_VIEW, Uri.parse(from.getString(R.string.dsh_connector_link)))
                 .setPackage(PACKAGE);
         if (!launch(from, install)) {
-            Toast.makeText(from, "请安装支持插件导入的 DSH Go，或使用离线安装方式。", Toast.LENGTH_LONG).show();
+            new AlertDialog.Builder(from)
+                    .setTitle("连接 DSH Go")
+                    .setMessage("请安装 DSH Go 并启动本机引擎，然后回到这里连接。")
+                    .setPositiveButton("下载 DSH Go", (dialog, which) -> launch(from,
+                            new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/ccch1mneyyy/dsh-Go/releases/latest"))))
+                    .setNeutralButton("离线安装说明", (dialog, which) -> from.startActivity(new Intent(from, DshLinkActivity.class)))
+                    .setNegativeButton("关闭", null).show();
         }
     }
 
