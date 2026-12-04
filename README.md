@@ -1,8 +1,11 @@
-# DSH Go Magpie
+# DSH Go Magpie · 安卓手机连接 Magpie
 
 在 Android 手机上用 Magpie 给 DSH Go 的本机 Harness 配置模型。在 Magpie 里添加一次供应商，就能在 DSH Go 的对话中按供应商选模型。网关和连接器都运行在手机上，日常使用无需连接电脑。
 
-**[下载 Android ARM64 安装包](https://github.com/hunanfeizhai/dshgo-magpie/releases/latest/download/Magpie-Android.apk)** · [查看版本发布](https://github.com/hunanfeizhai/dshgo-magpie/releases)
+## 下载
+
+- **Android** · [下载安装包（ARM64）](https://github.com/hunanfeizhai/dshgo-magpie/releases/latest/download/Magpie-Android.apk) · [查看版本发布](https://github.com/hunanfeizhai/dshgo-magpie/releases)
+- **iPhone / iPad** · [前往 Magpie Mobile 的 iOS 安装说明](https://github.com/AndyChen1024/magpie-mobile/tree/main/magpie-ios)。目前可按说明用 Xcode 构建。如需与 Mac 配对，参见 [Magpie Connect Phone](https://github.com/AndyChen1024/magpie-connect-phone)。
 
 安装后打开 **Magpie → 打开管理台 → 供应商**，添加自己的 API 或登录受支持的账号。回到首页点 **试用模型**，可以先确认模型能回复。
 
