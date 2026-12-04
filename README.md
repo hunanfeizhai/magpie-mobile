@@ -1,15 +1,24 @@
-# DSH Go Magpie · 安卓手机连接 Magpie
+# Magpie 手机版
 
-在 Android 手机上用 Magpie 给 DSH Go 的本机 Harness 配置模型。在 Magpie 里添加一次供应商，就能在 DSH Go 的对话中按供应商选模型。网关和连接器都运行在手机上，日常使用无需连接电脑。
+把 Magpie 装进 Android 手机。打开 App 就能启动本机网关、管理供应商和试用模型。用 DSH Go 时，在 Magpie 里配一次供应商，之后就能在对话里先选供应商、再选模型。日常使用无需连接电脑。
 
 ## 下载
 
 - **Android** · [下载安装包（ARM64）](https://github.com/hunanfeizhai/dshgo-magpie/releases/latest/download/Magpie-Android.apk) · [查看版本发布](https://github.com/hunanfeizhai/dshgo-magpie/releases)
-- **iPhone / iPad** · [前往 Magpie Mobile 的 iOS 安装说明](https://github.com/AndyChen1024/magpie-mobile/tree/main/magpie-ios)。目前可按说明用 Xcode 构建。如需与 Mac 配对，参见 [Magpie Connect Phone](https://github.com/AndyChen1024/magpie-connect-phone)。
+- **iPhone / iPad** · 另一个项目 Magpie Mobile 提供 Xcode 构建安装说明，配套插件可用于与 Mac 配对。[iOS 安装说明](https://github.com/AndyChen1024/magpie-mobile/tree/main/magpie-ios) · [Mac 配对插件](https://github.com/AndyChen1024/magpie-connect-phone)
+
+## 主要功能
+
+- **手机本机运行。** APK 内置 Magpie 网关和用于运行供应商插件的 Bun。打开 App 即可启动网关，在管理台添加供应商、配置路由和查看用量，也可以先在 App 里试发一条消息。
+- **连接官方 DSH Go。** 继续使用已安装的官方 DSH Go。在 Magpie 首页点「连接 DSH Go」，到插件安装页确认安装到本机。在线安装流程无需打开终端。
+- **模型按供应商自动同步。** 添加或移除模型后，连接器约每 15 秒刷新一次目录。进入 DSH Go 对话时，可以先选供应商，再选模型。
+- **从电脑迁移配置。** 微信或文件管理器收到 `.magpie-backup` 后，可以直接交给 Magpie 打开并输入口令。已配置为自定义供应商的 API 桥也能一起带过来。如果原来填的是 `127.0.0.1`，导入时可换成桥已经向手机开放的主机地址，保留端口和接口路径。
+
+## 开始使用
 
 安装后打开 **Magpie → 打开管理台 → 供应商**，添加自己的 API 或登录受支持的账号。回到首页点 **试用模型**，可以先确认模型能回复。
 
-## 在 DSH Go 中使用
+### 在 DSH Go 中使用
 
 先在 [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) 中启动本机引擎。首次使用时安装一次连接器；已经装好 1.1 连接器的用户可直接覆盖安装新版 APK。
 
@@ -19,9 +28,9 @@
 
 GitHub 暂时无法访问时，点 **API 连接信息 → 连接器离线安装 → 离线安装方式**，复制命令并打开「全部功能」，在 **当前对话 → 终端** 粘贴运行。[查看终端入口截图](docs/DSH-Go-终端入口.png)
 
-以后在 Magpie 添加或移除模型，连接器会每 15 秒刷新一次目录。
-
 网关使用手机的 `127.0.0.1:3425`。需要长期在后台为 DSH Go 提供服务时，ColorOS 可在 **Magpie 应用信息 → 耗电管理** 中选择 **完全允许后台行为**。在 Magpie 首页或前台服务通知中可以停止网关。
+
+DSH Go 连接器使用 OpenAI Chat Completions 接口。其他客户端接入时，需要支持自定义模型服务地址。
 
 ## 从电脑迁移
 
