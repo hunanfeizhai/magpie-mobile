@@ -4,7 +4,7 @@
 
 ## 下载
 
-- **Android** · [下载安装包（ARM64）](https://github.com/hunanfeizhai/dshgo-magpie/releases/latest/download/Magpie-Android.apk) · [查看版本发布](https://github.com/hunanfeizhai/dshgo-magpie/releases)
+- **Android** · [下载安装包（ARM64）](https://github.com/hunanfeizhai/magpie-mobile/releases/latest/download/Magpie-Android.apk) · [查看版本发布](https://github.com/hunanfeizhai/magpie-mobile/releases)
 - **iPhone / iPad** · 另一个项目 Magpie Mobile 提供 Xcode 构建安装说明，配套插件可用于与 Mac 配对。[iOS 安装说明](https://github.com/AndyChen1024/magpie-mobile/tree/main/magpie-ios) · [Mac 配对插件](https://github.com/AndyChen1024/magpie-connect-phone)
 
 ## 主要功能
@@ -36,7 +36,7 @@ DSH Go 连接器使用 OpenAI Chat Completions 接口。其他客户端接入时
 
 在电脑版 Magpie 导出 `.magpie-backup` 后，可以从微信打开附件，点 **用其他应用打开**，选择 **Magpie**。也可以通过文件管理器分享给 Magpie，或在 Magpie 首页点 **导入电脑备份** 选择下载的文件。
 
-电脑已通过 USB 调试连接手机时，可把备份拖到 [Windows 备份传输工具](https://github.com/hunanfeizhai/dshgo-magpie/releases/latest/download/Magpie-Backup-to-Phone.exe)，也可双击这个工具再选择文件。Windows 工具使用本机的 Android Platform Tools，把文件发送到手机「下载」目录并打开导入页。
+电脑已通过 USB 调试连接手机时，可把备份拖到 [Windows 备份传输工具](https://github.com/hunanfeizhai/magpie-mobile/releases/latest/download/Magpie-Backup-to-Phone.exe)，也可双击这个工具再选择文件。Windows 工具使用本机的 Android Platform Tools，把文件发送到手机「下载」目录并打开导入页。
 
 在手机输入导出时设置的口令。导入结果页会显示处理数量，网关会重新加载。相同连接合并模型，同名但连接不同的供应商会分别保留。手机的网络与管理设置会保留。登录或插件的可用性取决于对应供应商对 Android 的支持。
 

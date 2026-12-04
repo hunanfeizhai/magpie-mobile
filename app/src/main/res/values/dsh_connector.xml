@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- DSH Go plugin share code for github:hunanfeizhai/dshgo-magpie#31476032c36b4945e1839effa70b907aacb8971d -->
-    <string name="dsh_connector_link" translatable="false">dshgo://share/plugin?p=q1YqU7Iy1FHKzsxLUbJSKsgpTc_MU9KBMayqlfISc1OBMinFGbq5iekFmam6uflJmTmpusWVeclAlcX5pUXJIBXpmSUZpUkgkYLUZDjfKqM0LzEvLTWzKiMxUx9oSno-1BxlY0MTczMDY6NkY7MkE0sT01RDC2PL1LS0RHODJEsD88TE5CQLS3PDFKCRZalFxZn5QPcoGeoZ6hkARUoyS3JAtvqCzVJ4tmLh03ndL_bPe9a39OnMFSBXlObmJhZVApU83dD2bM6aZ3N2KUAVP5_VAlH_rKfzyb7ZT3dNeTq17emEnmdrlz7t2KDgEuyh4J7_uKFJqbYWAA.kXd6ku0W</string>
+    <!-- DSH Go plugin share code for github:hunanfeizhai/magpie-mobile#31476032c36b4945e1839effa70b907aacb8971d -->
+    <string name="dsh_connector_link" translatable="false">dshgo://share/plugin?p=q1YqU7Iy1FHKzsxLUbJSKsgpTc_MU9KBMayqlfISc1OBMinFGbq5iekFmam6uflJmTmpusWVeclAlcX5pUXJIBXpmSUZpUkgkYLUZDjfKqM0LzEvLTWzKiMxUx_FBGVjQxNzMwNjo2RjsyQTSxPTVEMLY8vUtLREc4MkSwPzxMTkJAtLc8MUoJllqUXFmflABykZ6hnqGQBFSjJLckDW-oKNVHi2YuHTed0v9s971rf06cwVIGeU5uYmFlUClTzd0PZszppnc3YpQBU_n9UCUf-sp_PJvtlPd015OrXt6YSeZ2uXPu3YoOAS7KHgnv-4oUmpthYA.T6vuPxi9</string>
 </resources>
