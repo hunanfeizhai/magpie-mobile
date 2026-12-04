@@ -69,7 +69,7 @@ try {
     if (Test-Path -LiteralPath 'app/src/main/assets') {
         Get-ChildItem -LiteralPath 'app/src/main/assets' | Copy-Item -Destination $assets -Recurse
     }
-    $plugin = Join-Path $PSScriptRoot 'integration/dsh-go'
+    $plugin = $PSScriptRoot
     $packageDir = Join-Path $work 'package'
     $null = New-Item -ItemType Directory -Path $packageDir
     foreach ($part in @('package.json', 'index.js', 'cordis.patch.yml')) {
