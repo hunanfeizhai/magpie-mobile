@@ -34,6 +34,7 @@ import javax.crypto.spec.SecretKeySpec;
 final class BackupPayload {
     private static final String FORMAT = "magpie-backup";
     private static final String KDF = "pbkdf2-sha256";
+    private static final int MOVED_SIGN_INS_VERSION = 3;
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final String[] API_ADDRESSES = {
             "chat", "responses", "anthropic", "gemini", "decide", "mediaURL", "modelsURL", "balanceURL"
@@ -52,7 +53,7 @@ final class BackupPayload {
         JSONObject envelope = readObject(input);
         int version = envelope.getInt("version");
         if (!FORMAT.equals(envelope.optString("format"))) throw new IOException("请选择 Magpie 加密备份。");
-        if ((version != 1 && version != 2) || !KDF.equals(envelope.optString("kdf"))) {
+        if (version < 1 || version > MOVED_SIGN_INS_VERSION || !KDF.equals(envelope.optString("kdf"))) {
             throw new IOException("此备份需要更新版本的 Magpie。");
         }
         int rounds = envelope.getInt("iterations");
@@ -81,7 +82,7 @@ final class BackupPayload {
         JSONObject signIns = bundle.optJSONObject("signIns");
         return ps.length() + " 个供应商，" + models + " 个模型，" + array(bundle, "groups").length()
                 + " 个分组，" + array(bundle, "plugins").length() + " 个插件，"
-                + (count(signIns, "logins") + count(signIns, "plugins")) + " 个登录记录"
+                + (count(signIns, "logins") + count(signIns, "plugins") + count(signIns, "moved")) + " 个登录记录"
                 + (merged == 0 ? "" : "，合并 " + merged + " 个已有渠道")
                 + (separated == 0 ? "" : "，另存 " + separated + " 个不同连接的渠道")
                 + (addressesChecked ? "，改写 " + rewritten + " 个回环地址，保留 " + retained + " 个回环地址" : "")
@@ -104,11 +105,13 @@ final class BackupPayload {
         JSONObject store = phoneProviders.isFile() ? readObject(phoneProviders) : new JSONObject();
         reconcile(incoming, array(store, "providers"), mobile);
 
+        // The filtered bundle has no Library, but moved sign-ins still require version 3.
+        int version = count(mobile.optJSONObject("signIns"), "moved") > 0 ? MOVED_SIGN_INS_VERSION : 1;
         int rounds = 600000;
         byte[] salt = new byte[16], nonce = new byte[12];
         RANDOM.nextBytes(salt);
         RANDOM.nextBytes(nonce);
-        Cipher encrypt = cipher(Cipher.ENCRYPT_MODE, password, 1, rounds, salt, nonce);
+        Cipher encrypt = cipher(Cipher.ENCRYPT_MODE, password, version, rounds, salt, nonce);
         byte[] plain = mobile.toString().getBytes(StandardCharsets.UTF_8);
         byte[] data;
         try {
@@ -116,7 +119,7 @@ final class BackupPayload {
         } finally {
             Arrays.fill(plain, (byte) 0);
         }
-        JSONObject envelope = new JSONObject().put("format", FORMAT).put("version", 1).put("kdf", KDF)
+        JSONObject envelope = new JSONObject().put("format", FORMAT).put("version", version).put("kdf", KDF)
                 .put("iterations", rounds).put("salt", encode(salt)).put("nonce", encode(nonce)).put("data", encode(data));
         Files.write(target.toPath(), envelope.toString().getBytes(StandardCharsets.UTF_8));
     }
@@ -197,8 +200,9 @@ final class BackupPayload {
         if (!installed) return false;
         JSONObject signIns = bundle.optJSONObject("signIns");
         if (signIns == null) return true;
-        JSONObject records = signIns.optJSONObject("plugins");
-        if (records != null) {
+        for (String field : new String[]{"plugins", "moved"}) {
+            JSONObject records = signIns.optJSONObject(field);
+            if (records == null) continue;
             for (Iterator<String> it = records.keys(); it.hasNext();) {
                 String key = it.next();
                 int account = key.indexOf('#');

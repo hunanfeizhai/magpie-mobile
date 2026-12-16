@@ -52,8 +52,8 @@ def crypto(envelope):
     return AESGCM(key), nonce, aad.encode("ascii")
 
 
-def seal(bundle):
-    envelope = {"format": "magpie-backup", "version": 2, "kdf": "pbkdf2-sha256",
+def seal(bundle, version=2):
+    envelope = {"format": "magpie-backup", "version": version, "kdf": "pbkdf2-sha256",
                 "iterations": 100000, "salt": base64.b64encode(os.urandom(16)).decode(),
                 "nonce": base64.b64encode(os.urandom(12)).decode()}
     cipher, nonce, aad = crypto(envelope)
@@ -93,11 +93,11 @@ class BackupBridgeTest(unittest.TestCase):
         cls.command = [binary("java"), "-Dfile.encoding=UTF-8", "-cp", os.pathsep.join([str(cls.directory), jar]),
                        "app.magpie.mobile.ImportFixture"]
 
-    def restore(self, bundle, host=None, phone=None):
+    def restore(self, bundle, host=None, phone=None, version=2, mobile_version=1):
         with tempfile.TemporaryDirectory() as folder:
             directory = Path(folder)
             incoming, outgoing, local = [directory / name for name in ("incoming.magpie-backup", "mobile.enc", "phone.json")]
-            incoming.write_text(seal(bundle), encoding="utf-8")
+            incoming.write_text(seal(bundle, version), encoding="utf-8")
             if phone is not None:
                 local.write_text(json.dumps({"providers": phone}), encoding="utf-8")
             args = self.command + [str(incoming), str(outgoing), str(local)]
@@ -106,11 +106,13 @@ class BackupBridgeTest(unittest.TestCase):
             result = subprocess.run(args, capture_output=True, text=True, encoding="utf-8")
             if result.returncode:
                 raise RuntimeError(result.stderr.strip())
-            return unseal(json.loads(outgoing.read_text(encoding="utf-8"))), result.stdout.strip()
+            envelope = json.loads(outgoing.read_text(encoding="utf-8"))
+            self.assertEqual(envelope["version"], mobile_version)
+            return unseal(envelope), result.stdout.strip()
 
     def test_default_preserves_local_endpoints(self):
         row = {"id": "desktop-bridge", "chat": "http://127.0.0.1:8132/v1", "models": ["alpha"]}
-        data, summary = self.restore({"providers": [row], "plugins": []})
+        data, summary = self.restore({"providers": [row], "plugins": []}, version=1)
         self.assertEqual(data["providers"], [row])
         self.assertIn("保留 1 个回环地址", summary)
 
@@ -166,6 +168,17 @@ class BackupBridgeTest(unittest.TestCase):
                     "bridge.example?group=1", "bridge.example#fragment"):
             with self.subTest(host=bad), self.assertRaisesRegex(RuntimeError, "IP 地址或主机名"):
                 self.restore(bundle, host=bad)
+
+    def test_moved_workbuddy_sign_in_keeps_version_three(self):
+        moved = {"workbuddy": {"type": "oauth", "access": "synthetic-workbuddy-access",
+                              "refresh": "synthetic-workbuddy-refresh", "expires": 5000}}
+        sign_ins = {"moved": moved}
+        bundle = {"providers": [], "plugins": [PLUGIN], "signIns": sign_ins}
+        data, summary = self.restore(bundle, version=3, mobile_version=3)
+        self.assertEqual(data["signIns"], sign_ins)
+        self.assertEqual(data["plugins"], [PLUGIN])
+        self.assertIn("1 个登录记录", summary)
+        self.assertNotIn("可迁移登录未随备份提供", summary)
 
 
 if __name__ == "__main__":

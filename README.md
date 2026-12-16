@@ -46,13 +46,13 @@ DSH Go 连接器使用 OpenAI Chat Completions 接口。其他客户端接入时
 
 如果电脑端写的是 `http://127.0.0.1:8787/v1`，而同一个桥已经对手机开放为 `http://192.168.1.20:8787/v1`，在手机导入页打开 **替换电脑本地桥的主机**，填写 `192.168.1.20`。手机会保留端口和路径。这项设置作用于本次备份中的本机桥地址。桥本身也运行在手机上时，保持原地址即可。
 
-使用腾讯账号直接登录 WorkBuddy 的用户，可在手机管理台的 **供应商 → 添加供应商 → WorkBuddy** 登录。Magpie 原生备份会排除 WorkBuddy 的轮换登录凭据。[上游备份实现](https://github.com/yetone/magpie/blob/v0.1.5450/internal/provider/signins_carry.go)
+使用腾讯账号直接登录 WorkBuddy 的用户，可在手机管理台的 **供应商 → 添加供应商 → WorkBuddy** 登录。普通备份会把 WorkBuddy 等需要轮换凭据的登录留在电脑上。手机版 1.3.2 起支持 v1、v2 和 v3 加密备份。若要把登录转到手机，可在支持此功能的电脑版导出时勾选登录信息，再在高级选项中选择迁移登录。导出成功后，电脑会移除这些登录，请只在一台设备上导入。需要电脑和手机同时使用时，请在手机上单独登录。[上游迁移说明](https://github.com/yetone/magpie/blob/v0.1.6632/docs/subsystems/sync-backup.md#sign-ins-when-picked)
 
 ## 从源码构建
 
 使用 Windows、PowerShell 7、JDK 17 和 Android SDK（Platform 34、Build Tools 34.0.0）。
 
-1. 下载 [Magpie 0.1.5450 的 Android ARM64 程序](https://github.com/yetone/magpie-releases/releases/download/v0.1.5450/magpie-cli-android-arm64)，保存为 `app/src/main/jniLibs/arm64-v8a/libmagpie.so`。
+1. 下载 [Magpie 0.1.6632 的 Android ARM64 程序](https://github.com/yetone/magpie-releases/releases/download/v0.1.6632/magpie-cli-android-arm64)，保存为 `app/src/main/jniLibs/arm64-v8a/libmagpie.so`。
 2. 下载 [Bun 1.4.2 的 Android ARM64 压缩包](https://github.com/oven-sh/bun/releases/download/bun-v1.4.2/bun-linux-aarch64-android.zip)，将其中的 `bun` 放入同一目录，命名为 `libbun.so`。Bun 用于运行供应商插件。
 3. 使用自己的 Android 签名密钥构建。以下示例会提示输入密钥口令，安装包输出到 `dist/Magpie-Android.apk`。
 
